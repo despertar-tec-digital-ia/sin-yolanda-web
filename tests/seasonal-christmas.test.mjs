@@ -25,6 +25,11 @@ test('The Woodlands shows the Christmas block in both languages only inside its 
     for (const attribute of [' muted', ' loop', ' playsinline', 'preload="none"', ' controls']) assert.ok(video.includes(attribute), attribute);
     assert.doesNotMatch(video, /\sautoplay/);
     assert.match(html, /href="https:\/\/www\.instagram\.com\/sinyolanda\.tw\/"/);
+    // Papel picado hangs in swags: star and poinsettia cuts; the blurred backdrop never autoplays or loads early.
+    assert.match(html, /sy-xmas-cut-star/); assert.match(html, /sy-xmas-cut-flower/);
+    const ambient = html.match(/<video\b[^>]*data-christmas-ambient[^>]*>/)[0];
+    assert.match(ambient, /data-src="\/assets\/navidad-2026\//); assert.doesNotMatch(ambient, /\ssrc=|\sautoplay|controls/);
+    assert.match(html, /<div class="sy-xmas-ambient" aria-hidden="true">/);
   }
   for (const file of files.slice(2)) assert.equal(during.files.get(file), input().get(file), file + ' stays untouched');
   for (const instant of ['2026-11-20T12:00:00Z', config.expiresAt, '2027-02-01T12:00:00Z']) {

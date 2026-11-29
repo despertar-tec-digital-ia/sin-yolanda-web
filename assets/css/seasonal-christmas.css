@@ -1,21 +1,58 @@
-/* Christmas season block: shared by branches, colored by each page's own palette. */
-.sy-xmas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); align-items: center; gap: clamp(36px, 6vw, 96px); padding: clamp(64px, 8vw, 112px) var(--site-gutter, 48px); background: var(--wine); color: var(--paper); scroll-margin-top: 40px; }
-.sy-xmas-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--rose); }
-.sy-xmas h2 { margin-top: 16px; font: 400 clamp(64px, 7vw, 108px)/.94 var(--landing-display, HoustonDisplay, Impact, sans-serif); }
-.sy-xmas-body { max-width: 30em; margin-top: 24px; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.7; }
-.sy-xmas-note { max-width: 32em; margin-top: 18px; padding-left: 14px; border-left: 3px solid var(--rose); font-size: 14px; line-height: 1.6; color: #fff4dee0; }
-.sy-xmas-follow { display: inline-flex; align-items: center; gap: 14px; min-height: 52px; margin-top: 28px; padding: 13px 20px; background: var(--paper); color: var(--wine); font-size: 14px; font-weight: 700; text-decoration: none; transition: background-color 160ms ease; }
-.sy-xmas-follow:hover { background: var(--rose); }
+/* Christmas season block: Mexican papel picado over the branch's own palette, clip as living backdrop. */
+.sy-xmas {
+  --xmas-gold: #e7b24a; --xmas-pine: #2f6b4f; --xmas-night: #3a0a10;
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: clamp(150px, 15vw, 210px) var(--site-gutter, 48px) clamp(72px, 8vw, 118px);
+  background: var(--xmas-night); color: var(--paper); scroll-margin-top: 40px;
+}
+/* Living backdrop: the same clip, blurred and tinted; a still poster where motion is off. */
+.sy-xmas-ambient { position: absolute; inset: -60px; z-index: -2; background: var(--xmas-poster) center / cover no-repeat; filter: blur(34px) saturate(1.25) brightness(.62); transform: scale(1.12); }
+.sy-xmas-ambient video { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 900ms ease; }
+.sy-xmas-ambient video.is-playing { opacity: 1; }
+.sy-xmas::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, #3a0a10f2 0%, #6d121cd9 46%, #8b18207a 72%, #3a0a10b8 100%); }
+
+/* Papel picado: one cord, flags hung from it, gentle sway as the section's single motion. */
+.sy-xmas-papel { --flag: 60px; position: absolute; inset: 0 0 auto; height: 150px; pointer-events: none; }
+.sy-xmas-defs { position: absolute; }
+.sy-xmas-string { position: absolute; top: 14px; left: 50%; width: calc(var(--count) * var(--flag) * 74 / 60); transform: translateX(-50%); }
+.sy-xmas-cord { position: absolute; inset: 0 0 auto; width: 100%; height: calc(var(--flag) * 44 / 60); overflow: visible; }
+.sy-xmas-papel ul { display: flex; gap: calc(var(--flag) * 14 / 60); margin: 0; padding: 0 calc(var(--flag) * 7 / 60); list-style: none; }
+.sy-xmas-flag { flex: none; width: var(--flag); margin-top: calc(var(--drop) * var(--flag) / 60); transform-origin: 50% 0; animation: sy-xmas-sway 5.5s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.42s); }
+.sy-xmas-flag svg { display: block; width: var(--flag); height: calc(var(--flag) * 1.2); filter: drop-shadow(0 6px 10px #1a03063d); }
+.sy-xmas .sy-xmas-flag--paper svg path { fill: var(--paper); stroke: none; }
+.sy-xmas .sy-xmas-flag--gold svg path { fill: var(--xmas-gold); stroke: none; }
+.sy-xmas .sy-xmas-flag--rose svg path { fill: var(--rose); stroke: none; }
+.sy-xmas .sy-xmas-flag--pine svg path { fill: var(--xmas-pine); stroke: none; }
+@keyframes sy-xmas-sway { from { transform: rotate(-2.6deg); } to { transform: rotate(2.6deg); } }
+
+.sy-xmas-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(40px, 7vw, 120px); max-width: 1180px; margin: 0 auto; }
+.sy-xmas h2 { font: 400 clamp(76px, 8.6vw, 136px)/.88 var(--landing-display, HoustonDisplay, Impact, sans-serif); letter-spacing: -.005em; text-shadow: 0 4px 30px #1a030659; }
+.sy-xmas-body { max-width: 26em; margin-top: 30px; font-size: clamp(17px, 1.45vw, 20px); line-height: 1.68; }
+.sy-xmas-note { max-width: 30em; margin-top: 18px; font-size: 14px; line-height: 1.65; color: #fff4ded6; }
+.sy-xmas-follow { display: inline-flex; align-items: center; gap: 16px; min-height: 54px; margin-top: 32px; padding: 14px 22px; background: var(--paper); color: var(--wine); font-size: 14px; font-weight: 700; text-decoration: none; transition: background-color 160ms ease, color 160ms ease; }
+.sy-xmas-follow:hover { background: var(--xmas-gold); color: var(--xmas-night); }
 .sy-xmas-follow:focus-visible { outline: 3px solid var(--paper); outline-offset: 4px; }
 .sy-xmas-follow svg { width: 18px; height: 18px; }
 .sy-xmas-follow svg path { fill: none; stroke: currentColor; stroke-width: 2; }
 .sy-xmas-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.sy-xmas-clip { margin: 0; justify-self: end; width: 100%; }
-.sy-xmas-clip video { display: block; width: 100%; height: auto; aspect-ratio: 480 / 712; object-fit: cover; background: #1b0a0c; box-shadow: 0 22px 50px #0000004d; }
-@media (max-width: 760px) {
-  .sy-xmas { grid-template-columns: 1fr; gap: 34px; padding: 58px 20px 62px; }
-  .sy-xmas h2 { font-size: clamp(60px, 18vw, 92px); }
+
+/* The clip stands tall, framed like a lit window: gold hairline, warm glow, no box. */
+.sy-xmas-clip { position: relative; margin: 0; height: clamp(500px, 76vh, 720px); aspect-ratio: 480 / 712; }
+.sy-xmas-clip::before { content: ""; position: absolute; inset: -12px; border: 1px solid #e7b24a99; border-radius: 30px; pointer-events: none; }
+.sy-xmas-clip video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 22px; background: var(--xmas-night); box-shadow: 0 30px 80px #12020570, 0 0 70px #e7b24a2e; }
+
+@media (max-width: 900px) {
+  .sy-xmas { padding: 128px 20px 64px; }
+  .sy-xmas-papel { --flag: 42px; height: 112px; }
+  .sy-xmas-inner { grid-template-columns: 1fr; gap: 44px; }
+  .sy-xmas h2 { font-size: clamp(66px, 19vw, 104px); }
   .sy-xmas-follow { width: 100%; justify-content: space-between; }
-  .sy-xmas-clip { justify-self: center; max-width: 360px; }
+  .sy-xmas-clip { width: min(calc(100% - 24px), 340px); height: auto; justify-self: center; }
+  .sy-xmas-clip::before { inset: -9px; border-radius: 26px; }
+  .sy-xmas-ambient video { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .sy-xmas-follow { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .sy-xmas-flag { animation: none; }
+  .sy-xmas-ambient video { display: none; }
+  .sy-xmas-follow, .sy-xmas-ambient video { transition: none; }
+}

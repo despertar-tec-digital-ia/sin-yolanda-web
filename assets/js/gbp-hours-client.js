@@ -1,4 +1,4 @@
-import {createGbpHoursModel, REVIEWED_USA_BRANCHES} from './gbp-hours-model.js?v=20261119-gbp-reviewed';
+import {createGbpHoursModel, REVIEWED_USA_BRANCHES} from './gbp-hours-model.js?v=20261129-owner-hours';
 
 export function installReviewedHours({window: win, document: doc, data, now = () => new Date().toISOString()} = {}) {
   const model = createGbpHoursModel(data);

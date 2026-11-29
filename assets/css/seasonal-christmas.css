@@ -1,0 +1,21 @@
+/* Christmas season block: shared by branches, colored by each page's own palette. */
+.sy-xmas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); align-items: center; gap: clamp(36px, 6vw, 96px); padding: clamp(64px, 8vw, 112px) var(--site-gutter, 48px); background: var(--wine); color: var(--paper); scroll-margin-top: 40px; }
+.sy-xmas-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--rose); }
+.sy-xmas h2 { margin-top: 16px; font: 400 clamp(64px, 7vw, 108px)/.94 var(--landing-display, HoustonDisplay, Impact, sans-serif); }
+.sy-xmas-body { max-width: 30em; margin-top: 24px; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.7; }
+.sy-xmas-note { max-width: 32em; margin-top: 18px; padding-left: 14px; border-left: 3px solid var(--rose); font-size: 14px; line-height: 1.6; color: #fff4dee0; }
+.sy-xmas-follow { display: inline-flex; align-items: center; gap: 14px; min-height: 52px; margin-top: 28px; padding: 13px 20px; background: var(--paper); color: var(--wine); font-size: 14px; font-weight: 700; text-decoration: none; transition: background-color 160ms ease; }
+.sy-xmas-follow:hover { background: var(--rose); }
+.sy-xmas-follow:focus-visible { outline: 3px solid var(--paper); outline-offset: 4px; }
+.sy-xmas-follow svg { width: 18px; height: 18px; }
+.sy-xmas-follow svg path { fill: none; stroke: currentColor; stroke-width: 2; }
+.sy-xmas-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sy-xmas-clip { margin: 0; justify-self: end; width: 100%; }
+.sy-xmas-clip video { display: block; width: 100%; height: auto; aspect-ratio: 480 / 712; object-fit: cover; background: #1b0a0c; box-shadow: 0 22px 50px #0000004d; }
+@media (max-width: 760px) {
+  .sy-xmas { grid-template-columns: 1fr; gap: 34px; padding: 58px 20px 62px; }
+  .sy-xmas h2 { font-size: clamp(60px, 18vw, 92px); }
+  .sy-xmas-follow { width: 100%; justify-content: space-between; }
+  .sy-xmas-clip { justify-self: center; max-width: 360px; }
+}
+@media (prefers-reduced-motion: reduce) { .sy-xmas-follow { transition: none; } }

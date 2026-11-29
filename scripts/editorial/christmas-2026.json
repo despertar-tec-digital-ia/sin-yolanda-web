@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "authorizer": "Luis",
+  "authorization": "Luis asked on 2026-11-28 for a Christmas block on The Woodlands with Karina's 'Christmas Ready' clip (muted, music sticker cropped out, the song is not licensed for the web) and a note that holiday events will be announced; other branches get the same block only when they send their own media. Preview only until Luis authorizes production.",
+  "publishFrom": "2026-11-28T18:00:00.000Z",
+  "expiresAt": "2027-01-07T06:00:00.000Z",
+  "branches": {
+    "the-woodlands": {
+      "heroId": "the-woodlands",
+      "instagram": "https://www.instagram.com/sinyolanda.tw/",
+      "video": "assets/navidad-2026/the-woodlands-christmas-ready.mp4",
+      "poster": "assets/navidad-2026/the-woodlands-christmas-ready-poster.webp",
+      "width": 480,
+      "height": 712,
+      "files": {
+        "the-woodlands.html": "es",
+        "en/the-woodlands/index.html": "en"
+      }
+    }
+  }
+}

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {cjSocialSource, restoreCiudadJuarezSocial} from '../scripts/ciudad-juarez-social/source-contract.mjs';
+import {restoreChristmasSource} from '../scripts/christmas-2026/source-contract.mjs';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const hash = value => createHash('sha256').update(value).digest('hex');
@@ -11,7 +12,8 @@ const dm = 'https://ig.me/m/sinyolanda.cdjuarez';
 
 test('the Ciudad Juárez social layer restores exact earlier bytes and keeps unknown edits visible', () => {
   for (const [file, entry] of Object.entries(cjSocialSource.files)) {
-    const source = read(file);
+    // The later Christmas layer is peeled first; it has its own exact guard.
+    const source = restoreChristmasSource(file, read(file));
     assert.equal(hash(source), entry.afterSha256, file);
     const restored = restoreCiudadJuarezSocial(file, source);
     assert.equal(hash(restored), entry.beforeSha256, file);

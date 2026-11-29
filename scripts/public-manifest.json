@@ -446,7 +446,11 @@
     "assets/js/ciudad-juarez-opening.js",
     "assets/media/ciudad-juarez-opening/gran-inauguracion-flyer.webp",
     "assets/media/ciudad-juarez-opening/jorge-guevara-invitacion-poster.webp",
-    "assets/media/ciudad-juarez-opening/jorge-guevara-invitacion-720.mp4"
+    "assets/media/ciudad-juarez-opening/jorge-guevara-invitacion-720.mp4",
+    "assets/css/seasonal-christmas.css",
+    "assets/js/seasonal-christmas.js",
+    "assets/navidad-2026/the-woodlands-christmas-ready.mp4",
+    "assets/navidad-2026/the-woodlands-christmas-ready-poster.webp"
   ],
   "assetVersion": "20261008-migration-measurement",
   "reviewPages": []

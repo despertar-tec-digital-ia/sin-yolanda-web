@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "authorization": "Luis requested on 2026-11-28 a Christmas season block for The Woodlands (Karina's muted clip, events announced later), shown only in preview until he authorizes production; it retires on 2027-01-07 Central time.",
+  "baselineCommit": "a13dfd89e3942383b376b1534f0fc8f7e0505f3f",
+  "files": {
+    "scripts/public-manifest.json": {
+      "marker": "assets/js/seasonal-christmas.js",
+      "beforeSha256": "12759f9dece0bb2b84c2eae6e18fae691ce9c012647ce67fd9df6bfc0e59a189",
+      "afterSha256": "cf63a5954aa42d8dc9e5a753b3b68fdf506610f7fe76158546c6f2f00533fb30",
+      "patches": [
+        {
+          "before": "    \"assets/media/ciudad-juarez-opening/jorge-guevara-invitacion-poster.webp\",\n    \"assets/media/ciudad-juarez-opening/jorge-guevara-invitacion-720.mp4\"\n  ],\n",
+          "after": "    \"assets/media/ciudad-juarez-opening/jorge-guevara-invitacion-poster.webp\",\n    \"assets/media/ciudad-juarez-opening/jorge-guevara-invitacion-720.mp4\",\n    \"assets/css/seasonal-christmas.css\",\n    \"assets/js/seasonal-christmas.js\",\n    \"assets/navidad-2026/the-woodlands-christmas-ready.mp4\",\n    \"assets/navidad-2026/the-woodlands-christmas-ready-poster.webp\"\n  ],\n"
+        }
+      ]
+    }
+  }
+}

@@ -1,5 +1,17 @@
 # Forma de trabajar y publicar
 
+### USA · horarios confirmados por Karina · 29-nov-2026
+
+Karina solicita actualizar el sitio oficial: lunes/martes cerrado; miércoles16:00 hasta el
+cierre, sin hora final confirmada; jueves/viernes16:00–02:00; domingo12:00–21:00. El sábado
+San Antonio y El Paso abren12:00, Houston y The Woodlands16:00; las cuatro cierran02:00 del
+día siguiente, siempre en hora local. `site-quality/owner-hours.mjs` aplica la confirmación
+a la proyección compartida de build/scheduler, fichas ES/EN, cliente, resúmenes y discovery.
+El miércoles se omite de OpeningHoursSpecification para no inventar su cierre. La confirmación
+no se atribuye a Google: se conserva el snapshot GBP revisado, las excepciones fechadas y GDL.
+Se renueva la clave de caché del modelo de navegador. Publicación por PR, CI y
+`release:approved`, con recibo verificado. Rollback por PR que retire este ajuste.
+
 ### Navidad The Woodlands · enlace fijo de pruebas · 28-nov-2026
 
 Karina comparte el clip «Christmas Ready at Sin Yolanda». Luis decide: publicar ya el bloque con

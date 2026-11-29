@@ -7,11 +7,13 @@ import {projectQualityNavigation} from './navigation.mjs';
 import {projectQualityContinuity, continuityAssets} from './continuity.mjs';
 import {projectReviewAttribution} from './attribution.mjs';
 import {projectCommercialData} from './commercial-data.mjs';
+import {hoursDataAt} from './owner-hours.mjs';
 
 const asset = 'assets/css/site-quality-pilot.css';
 export const qualityAssets = Object.freeze([asset, ...reviewedHoursAssets, ...continuityAssets]);
 const branches = new Set(['houston', 'san-antonio', 'the-woodlands', 'el-paso']);
 export function projectSiteQuality({root, pages, read, now, hoursData} = {}) {
+  hoursData ??= hoursDataAt(now);
   const seo = projectQualitySeo({pages, read});
   const changed = new Map(seo.files);
   const currentPages = () => new Map([...pages].map(([file, source]) => [file, changed.get(file) ?? source]));

@@ -45,7 +45,7 @@ const schemaDay = index => 'https://schema.org/' + NAMES.en[index];
 const hasType = (node, type) => [].concat(node?.['@type'] ?? []).includes(type);
 
 function validateData(data) {
-  assert(data?.version === 1 && data.source?.method === 'locations.getGoogleUpdated', 'Use a reviewed consumer-facing GBP dataset');
+  assert(data?.version === 1 && ['locations.getGoogleUpdated', 'ownerConfirmation'].includes(data.source?.method), 'Use reviewed GBP hours or an explicit owner confirmation');
   assert(typeof data.revision === 'string' && data.revision && Number.isFinite(Date.parse(data.observedAt)), 'Reviewed data needs a revision and observation time');
   assert(Array.isArray(data.locations) && JSON.stringify(data.locations.map(location => location.branchId).sort()) === JSON.stringify(Object.keys(ZONES).sort()), 'Reviewed hours require exactly five operating branches');
   for (const location of data.locations) {
@@ -54,6 +54,13 @@ function validateData(data) {
     const spans = [], openingDays = new Set();
     for (const period of location.regularPeriods) {
       const index = DAYS.indexOf(period.openDay), closeIndex = DAYS.indexOf(period.closeDay);
+      if (period.closeTime === null) {
+        assert(data.source.method === 'ownerConfirmation' && period.openDay === 'WEDNESDAY' && period.closeDay === null && period.closeDayOffset === null, 'Only an explicitly confirmed Wednesday may have an unspecified closing');
+        const start = index * 1440 + minute(period.openTime);
+        spans.push([start, (index + 1) * 1440]);
+        openingDays.add(period.openDay);
+        continue;
+      }
       assert(index >= 0 && closeIndex >= 0 && [0, 1].includes(period.closeDayOffset) && closeIndex === (index + period.closeDayOffset) % 7, 'Invalid reviewed midnight/day relationship');
       const start = index * 1440 + minute(period.openTime), end = (index + period.closeDayOffset) * 1440 + minute(period.closeTime);
       assert(end > start && end - start <= 1440, 'Invalid reviewed regular duration');
@@ -92,19 +99,20 @@ export function createGbpHoursModel(input) {
     for (const [index, day] of DAYS.entries()) {
       const periods = source.regularPeriods.filter(period => period.openDay === day).map(period => ({opens: period.openTime, closes: period.closeTime}));
       const previous = rows.at(-1);
-      if (previous && JSON.stringify(previous.periods) === JSON.stringify(periods)) previous.days.push(index);
+      const separateSaturday = data.source.method === 'ownerConfirmation' && day === 'SATURDAY';
+      if (previous && !separateSaturday && JSON.stringify(previous.periods) === JSON.stringify(periods)) previous.days.push(index);
       else rows.push({days: [index], periods});
     }
     return rows;
   };
   const language = value => value === 'en' ? 'en' : 'es';
   const dayLabel = (indices, lang, short = false) => {const names = (short ? SHORT : NAMES)[language(lang)]; return names[indices[0]] + (indices.length > 1 ? (short ? '–' : language(lang) === 'en' ? ' to ' : ' a ') + names[indices.at(-1)] : '');};
-  const clockLabel = (value, lang, short = false) => {const [hour, minutes] = value.split(':').map(Number); return `${hour % 12 || 12}${short && minutes === 0 ? '' : ':' + String(minutes).padStart(2, '0')} ${language(lang) === 'en' || short ? (hour < 12 ? 'am' : 'pm') : (hour < 12 ? 'a. m.' : 'p. m.')}`;};
+  const clockLabel = (value, lang, short = false) => {if (value === null) return language(lang) === 'en' ? 'Closing' : 'Hasta el cierre'; const [hour, minutes] = value.split(':').map(Number); return `${hour % 12 || 12}${short && minutes === 0 ? '' : ':' + String(minutes).padStart(2, '0')} ${language(lang) === 'en' || short ? (hour < 12 ? 'am' : 'pm') : (hour < 12 ? 'a. m.' : 'p. m.')}`;};
   function summaryFor(id, lang = 'es') {
     return groups(id).map(row => `${dayLabel(row.days, lang, true)} ${row.periods.length ? row.periods.map(period => clockLabel(period.opens, lang, true) + '–' + clockLabel(period.closes, lang, true)).join(', ') : language(lang) === 'en' ? 'closed' : 'cerrado'}`).join(' · ');
   }
   function specification(id) {
-    return groups(id).map(row => row.periods.length ? row.periods.map(period => ({'@type': 'OpeningHoursSpecification', dayOfWeek: row.days.map(schemaDay), opens: period.opens, closes: period.closes})) : [{'@type': 'OpeningHoursSpecification', dayOfWeek: row.days.map(schemaDay), opens: '00:00', closes: '00:00'}]).flat();
+    return groups(id).map(row => row.periods.length ? row.periods.filter(period => period.closes !== null).map(period => ({'@type': 'OpeningHoursSpecification', dayOfWeek: row.days.map(schemaDay), opens: period.opens, closes: period.closes})) : [{'@type': 'OpeningHoursSpecification', dayOfWeek: row.days.map(schemaDay), opens: '00:00', closes: '00:00'}]).flat();
   }
   function specialDates(id, now = new Date().toISOString()) {
     assert(Number.isFinite(Date.parse(now)), 'Invalid reviewed render time');
@@ -117,7 +125,7 @@ export function createGbpHoursModel(input) {
   function renderKey(id, lang, now) {return data.revision + ':' + language(lang) + ':' + specialDates(id, now).map(record => record.date).join(',');}
   function html(id, lang = 'es', now) {
     lang = language(lang); const source = location(id), records = specialDates(id, now), en = lang === 'en';
-    const regular = groups(id).map(row => `<div><dt>${escape(dayLabel(row.days, lang))}</dt><dd>${row.periods.length ? row.periods.map(period => `<time datetime="${period.opens}">${clockLabel(period.opens, lang)}</time><span aria-hidden="true"> – </span><span class="ve-sr">${en ? 'to' : 'a'}</span><time datetime="${period.closes}">${clockLabel(period.closes, lang)}</time>`).join('; ') : en ? 'Closed' : 'Cerrado'}</dd></div>`).join('');
+    const regular = groups(id).map(row => `<div><dt>${escape(dayLabel(row.days, lang))}</dt><dd>${row.periods.length ? row.periods.map(period => `<time datetime="${period.opens}">${clockLabel(period.opens, lang)}</time><span aria-hidden="true"> – </span><span class="ve-sr">${en ? 'to' : 'a'}</span>${period.closes === null ? `<span>${clockLabel(null, lang)}</span>` : `<time datetime="${period.closes}">${clockLabel(period.closes, lang)}</time>`}`).join('; ') : en ? 'Closed' : 'Cerrado'}</dd></div>`).join('');
     const dateLabel = value => new Intl.DateTimeFormat(en ? 'en-US' : 'es-MX', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}).format(new Date(value + 'T12:00:00Z'));
     const special = records.length ? `<section data-gbp-special-hours aria-label="${en ? 'Special hours' : 'Horarios especiales'}" style="margin:0 0 1.25rem;padding:1rem;border-left:4px solid currentColor"><h3>${en ? 'Special hours' : 'Horarios especiales'}</h3><dl>${records.map(record => `<div data-gbp-special-hours-date="${record.date}" data-expires-at="${expiry(record, source.timeZone)}" style="display:block;padding:.65rem 0"><dt><time datetime="${record.date}">${escape(dateLabel(record.date))}</time></dt><dd style="margin:.35rem 0 0;text-align:left">${record.closed ? (en ? 'Closed' : 'Cerrado') : `<time datetime="${wallDateTime(record.date, record.opens, source.timeZone)}">${clockLabel(record.opens, lang)}</time> – <time datetime="${wallDateTime(record.closeDate, record.closes, source.timeZone)}">${clockLabel(record.closes, lang)}</time>${record.closeDate !== record.date ? (en ? ' the following day' : ' del día siguiente') : ''}`}</dd></div>`).join('')}</dl></section>` : '';
     return `<div class="ve-hours" data-hours-zone="${source.timeZone}" data-gbp-hours-key="${escape(renderKey(id, lang, now))}">${special}<h3>${records.length ? (en ? 'Regular hours' : 'Horario habitual') : (en ? 'Hours' : 'Horario')}</h3><dl>${regular}</dl><p class="ve-sr">${en ? 'Local time. Closings after midnight are on the following day.' : 'Hora local. Los cierres de madrugada corresponden al día siguiente.'}</p></div>`;
@@ -130,9 +138,9 @@ export function createGbpHoursModel(input) {
     date(value); const source = location(id), special = source.specialDates.filter(record => record.date === value);
     const weekday = DAYS[(new Date(value + 'T12:00:00Z').getUTCDay() + 6) % 7];
     const periods = special.length ? special.filter(record => !record.closed).map(record => ({opens: record.opens, closes: record.closes, closeDate: record.closeDate}))
-      : source.regularPeriods.filter(period => period.openDay === weekday).map(period => ({opens: period.openTime, closes: period.closeTime, closeDate: period.closeDayOffset ? nextDay(value) : value}));
+      : source.regularPeriods.filter(period => period.openDay === weekday).map(period => ({opens: period.openTime, closes: period.closeTime, closeDate: period.closeTime === null ? null : period.closeDayOffset ? nextDay(value) : value}));
     return {date: value, timeZone: source.timeZone, source: special.length ? 'special' : 'regular', closed: periods.length === 0,
-      periods: periods.map(period => ({...period, closesAt: reviewedLocalInstant(period.closeDate, period.closes, source.timeZone)}))};
+      periods: periods.map(period => ({...period, closesAt: period.closes === null ? null : reviewedLocalInstant(period.closeDate, period.closes, source.timeZone)}))};
   }
   function updateRestaurant(node, id, now) {
     if (!node || typeof node !== 'object') return;

@@ -1,5 +1,20 @@
 # Forma de trabajar y publicar
 
+### Navidad The Woodlands · enlace fijo de pruebas · 28-nov-2026
+
+Karina comparte el clip «Christmas Ready at Sin Yolanda». Luis decide: publicar ya el bloque con
+el video y «pronto anunciamos los eventos», sin audio (la canción de Bing Crosby no tiene licencia
+web) y con el letrero de música recortado; retiro automático el 7-ene-2027 00:00 hora Central; las
+demás sucursales usan el mismo bloque sólo cuando envíen su propio material. Proyector
+`scripts/editorial/seasonal-christmas.mjs` + `christmas-2026.json` (inicio y fin), capa del
+manifiesto `scripts/christmas-2026/`. Diseño final: papel picado colgante (estrella/nochebuena),
+video desenfocado de fondo y clip enmarcado. **Producción autorizada por Luis el 28-nov** tras revisarlo en el enlace fijo.
+
+Enlace fijo de pruebas (Luis 28-nov): `https://demo-sin-yolanda.despertartdigital.cloud`, servicio
+`sy-preview` en `/app/sites/sy-preview`; cada prueba nueva reemplaza la anterior con
+`node scripts/package-public.mjs <salida-nueva> --audience review`, rsync a `releases/<id>` y
+`ln -sfn <id> releases/current` (sin reiniciar). noindex, robots Disallow, `no-store`.
+
 ### Ciudad Juárez · Instagram y datos de sucursal · 26-nov-2026
 
 Luis aporta @sinyolanda.cdjuarez como canal de reservas por DM (`ig.me/m/sinyolanda.cdjuarez`) y red

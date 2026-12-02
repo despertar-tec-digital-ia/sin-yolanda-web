@@ -16,7 +16,9 @@ solo botón para borrar, y al borrar la búsqueda (Esc o «Borrar») el lector r
 veía. «Food & drinks» intacto. El Paso (visor de imágenes) sólo recibe la sección. Capa del
 manifiesto `scripts/menu-marinero-2026-12/`, encadenada antes de la de San Antonio. Revisado por
 Luis en el enlace fijo de pruebas; **producción autorizada por Luis el 1-dic**. Rollback por PR que
-retire el proyector.
+retire el proyector. Integrada por PR78 (merge `d21358d`); ese merge no generó
+ejecución de CI en push (ninguna corrida para el commit, GitHub sin incidentes), así que el
+despliegue se reanuda con el PR de este registro, cuyo merge publica `main` completo.
 
 ### San Antonio · primer aniversario y fin de semana · 1-dic-2026
 
@@ -29,7 +31,9 @@ Central, también en el navegador) y bloque «Fin de semana en la cantina» ante
 dice «Reservar mesa». Ajustes de agenda e Instagram sólo para San Antonio. Videos silenciados y en
 reproducción sólo cuando están a la vista; respeta movimiento reducido. Capa del manifiesto
 `scripts/san-antonio-2026-12/`. Revisado por Luis en el enlace fijo de pruebas; **producción
-autorizada por Luis el 1-dic**. Pendiente: las promos de fin de semana no tienen fecha de retiro.
+autorizada por Luis el 1-dic**. Publicada por PR77 (merge `6b29cc3`), CI 46801609045 / CD 46801776527,
+recibo verificado (0 fallas, 0 hashes distintos); deployment `240cd3d3-afb6-4930-b52d-276bde025900`,
+rollback a `9adc7b9f-88de-460a-b385-04a2e8b503a9`. Pendiente: las promos de fin de semana no tienen fecha de retiro.
 Rollback por PR que retire el proyector.
 
 ### USA · horarios confirmados por Karina · 29-nov-2026

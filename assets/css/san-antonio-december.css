@@ -1,0 +1,123 @@
+/* San Antonio, December 2026.
+   Anniversary: the poster's own black and gold, with one oversized "1" as the only flourish.
+   Weekend: a diptych where each night takes the wall colour of its own piece (red Friday, mustard Saturday). */
+.sy-sa-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Booking button: solid, with a hard printed shadow that presses in when used. */
+.sy-sa-book {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 4px 30px 0;
+  font: 400 26px/1 var(--landing-display, HoustonDisplay, Impact, sans-serif); letter-spacing: .02em;
+  text-decoration: none; border: 2px solid;
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 160ms ease;
+}
+.sy-sa-book:active { transform: translate(5px, 5px); box-shadow: 0 0 0 transparent; }
+.sy-sa-book--gold { background: #f2c14e; color: #1f1714; border-color: #f2c14e; box-shadow: 5px 5px 0 #bd4a15; }
+.sy-sa-book--gold:hover { background: #ffd56e; border-color: #ffd56e; }
+.sy-sa-book--gold:focus-visible { outline: 3px solid #fff4de; outline-offset: 7px; }
+.sy-sa-book--ink { background: var(--ink, #30201c); color: var(--paper, #fff4de); border-color: var(--ink, #30201c); box-shadow: 5px 5px 0 var(--wine, #bd4a15); }
+.sy-sa-book--ink:hover { background: #4a2f27; border-color: #4a2f27; }
+.sy-sa-book--ink:focus-visible { outline: 3px solid var(--ink, #30201c); outline-offset: 7px; }
+
+/* ---------- Anniversary ---------- */
+.sy-sa-aniv { --gold: #f2c14e; --night: #211a17;
+  position: relative; overflow: hidden; padding: clamp(84px, 9vw, 132px) var(--site-gutter, 48px);
+  background: var(--night); color: #fff4de; scroll-margin-top: 40px; }
+.sy-sa-aniv-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: clamp(40px, 6vw, 96px); max-width: 1180px; margin: 0 auto; }
+.sy-sa-aniv-copy { position: relative; isolation: isolate; }
+/* The year itself: an outlined numeral standing behind the headline. */
+.sy-sa-aniv-one { position: absolute; z-index: -1; top: -.2em; right: .02em;
+  font: 400 clamp(360px, 36vw, 540px)/.8 var(--landing-display, HoustonDisplay, Impact, sans-serif);
+  color: transparent; -webkit-text-stroke: 2px #f2c14e47; user-select: none; pointer-events: none; }
+.sy-sa-aniv h2 { margin: 0; color: var(--gold); font: 400 clamp(76px, 8.6vw, 136px)/.86 var(--landing-display, HoustonDisplay, Impact, sans-serif); }
+.sy-sa-aniv-date { margin: 28px 0 0; font-size: clamp(19px, 1.7vw, 23px); font-weight: 700; color: #fff4de; }
+.sy-sa-aniv-guest { margin: 6px 0 0; font-size: clamp(17px, 1.4vw, 20px); color: #fff4ded9; }
+.sy-sa-aniv-guest strong { color: var(--gold); font-weight: 700; }
+.sy-sa-aniv-body { max-width: 25em; margin: 22px 0 0; font-size: 16px; line-height: 1.65; color: #fff4debf; }
+.sy-sa-aniv .sy-sa-book { margin-top: 34px; }
+
+/* Poster with the invitation clip held against its corner. */
+.sy-sa-aniv-media { position: relative; padding-right: clamp(120px, 14vw, 190px); }
+.sy-sa-aniv-flyer { margin: 0; }
+.sy-sa-aniv-flyer a { display: block; }
+.sy-sa-aniv-flyer a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+.sy-sa-aniv-flyer img { display: block; width: 100%; height: auto; box-shadow: 0 30px 70px #00000099; }
+.sy-sa-aniv-clip { position: absolute; right: 0; bottom: -36px; width: clamp(170px, 17vw, 230px); margin: 0; aspect-ratio: 576 / 1040; }
+.sy-sa-aniv-clip video { display: block; width: 100%; height: 100%; object-fit: cover; border: 4px solid var(--gold); border-radius: 18px; background: #000; box-shadow: 0 24px 60px #000000b3; }
+
+/* ---------- Weekend ---------- */
+.sy-sa-weekend { --fri: #a3200a; --fri-deep: #6a1206; --sat: #d8901a; --sat-ink: #8e1c08;
+  background: var(--paper, #fff4de); color: var(--ink, #30201c); scroll-margin-top: 40px; }
+.sy-sa-weekend-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px 40px; flex-wrap: wrap;
+  max-width: 1180px; margin: 0 auto; padding: clamp(72px, 8vw, 112px) var(--site-gutter, 48px) clamp(36px, 4vw, 52px); }
+.sy-sa-weekend h2 { margin: 0; color: var(--wine, #bd4a15); font: 400 clamp(60px, 7vw, 112px)/.88 var(--landing-display, HoustonDisplay, Impact, sans-serif); }
+.sy-sa-weekend-head .sy-sa-book { margin-bottom: 10px; }
+
+/* The Texas pattern band opens the weekend section instead of the agenda, so it still separates the menu from what follows. */
+.sy-sa-weekend::before { content: ""; display: block; height: clamp(28px, 3vw, 40px); background: #b74719 url('/images/catering-review/pattern-band.webp') center 49% / 600px auto repeat-x; }
+body[data-site-quality-pilot] .sy-sa-weekend + .sy-agenda::before { display: none; }
+
+/* Each night is a wall in its own colour, full bleed, edge to edge. */
+.sy-sa-weekend-pair { display: grid; grid-template-columns: 1fr 1fr; }
+.sy-sa-night { position: relative; overflow: hidden; margin: 0; padding: clamp(28px, 3.4vw, 48px) clamp(24px, 4vw, 64px) clamp(48px, 5vw, 72px); }
+.sy-sa-night--friday { background: linear-gradient(180deg, var(--fri) 0%, var(--fri-deep) 100%); color: #fff4de; }
+.sy-sa-night--saturday { background: var(--sat); color: var(--sat-ink); }
+/* The day's name is the headline: set huge like a sign painted on the wall. */
+.sy-sa-night-day { margin: 0 0 clamp(18px, 2vw, 28px); font: 400 clamp(104px, 12.5vw, 196px)/.78 var(--landing-display, HoustonDisplay, Impact, sans-serif); letter-spacing: -.01em; }
+.sy-sa-night--friday .sy-sa-night-day { color: var(--sat); }
+.sy-sa-night--saturday .sy-sa-night-day { color: var(--fri); }
+.sy-sa-night-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: end; gap: clamp(18px, 2.4vw, 32px); }
+.sy-sa-night figure { margin: 0; }
+.sy-sa-night video, .sy-sa-night img { display: block; width: 100%; height: auto; }
+.sy-sa-night--friday figure { aspect-ratio: 720 / 1280; }
+.sy-sa-night--friday video { height: 100%; object-fit: cover; box-shadow: 0 26px 60px #2a0702a6; }
+.sy-sa-night--saturday img { box-shadow: 0 26px 60px #5a300066, 0 2px 0 #00000014; }
+.sy-sa-night h3 { margin: 0; font-size: clamp(19px, 1.6vw, 22px); font-weight: 700; line-height: 1.25; }
+.sy-sa-night-copy p { margin: 6px 0 0; font-size: 16px; line-height: 1.5; }
+.sy-sa-night--friday .sy-sa-night-copy p { color: #fff4ded9; }
+.sy-sa-night--saturday .sy-sa-night-copy p { color: #4a1306; }
+
+/* ---------- Existing San Antonio sections, tuned for this page only ---------- */
+/* Weekly agenda: description follows its title instead of sinking to the card's foot. */
+body[data-branch="san-antonio"][data-site-quality-pilot] .sy-agenda .sy-october-programming .sy-agenda-night:not(.sy-sunday-programming) h4 { margin-bottom: 0; }
+body[data-branch="san-antonio"][data-site-quality-pilot] .sy-agenda .sy-october-programming .sy-agenda-night:not(.sy-sunday-programming) h4 + p { margin-top: 10px; }
+/* Sunday stands on its own row at full width: title left, plan right. */
+body[data-branch="san-antonio"] .sy-agenda .sy-agenda-weekly-grid > .sy-sunday-programming:not(:has(.sy-event-poster)) { max-width: none; }
+body[data-branch="san-antonio"] .sy-agenda .sy-sunday-programming:not(:has(.sy-event-poster)) .sy-agenda-night-copy {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "day text" "title text"; align-items: end; column-gap: 40px; }
+body[data-branch="san-antonio"] .sy-agenda .sy-sunday-programming:not(:has(.sy-event-poster)) .sy-agenda-weekday { grid-area: day; }
+body[data-branch="san-antonio"] .sy-agenda .sy-sunday-programming:not(:has(.sy-event-poster)) h4 { grid-area: title; margin: 0; }
+body[data-branch="san-antonio"] .sy-agenda .sy-sunday-programming:not(:has(.sy-event-poster)) h4 + p { grid-area: text; margin: 0; }
+/* Instagram: with only two posts, heading and posts share the row instead of leaving the right side empty. */
+@media (min-width: 1000px) {
+  body[data-branch="san-antonio"] .sy-social-feed[data-visible-posts="2"] .sy-social-inner {
+    display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 64px; align-items: end; }
+  body[data-branch="san-antonio"] .sy-social-feed[data-visible-posts="2"] .sy-social-heading { flex-direction: column; align-items: flex-start; gap: 28px; margin: 0; }
+  body[data-branch="san-antonio"] .sy-social-feed[data-visible-posts="2"] .sy-social-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+  .sy-sa-aniv { padding: 72px 20px 96px; }
+  .sy-sa-aniv-inner { grid-template-columns: 1fr; gap: 52px; }
+  .sy-sa-aniv h2 { font-size: clamp(68px, 19vw, 104px); }
+  .sy-sa-aniv-one { font-size: clamp(300px, 86vw, 420px); }
+  /* Phones: poster and clip stand side by side, bottoms aligned, nothing covering the poster's date. */
+  .sy-sa-aniv-media { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .8fr); align-items: end; gap: 12px; padding-right: 0; }
+  .sy-sa-aniv-clip { position: relative; right: auto; bottom: auto; width: auto; }
+  .sy-sa-aniv-clip video { border-width: 3px; border-radius: 14px; }
+  .sy-sa-book { width: 100%; }
+  .sy-sa-weekend-head { padding: 64px 20px 32px; }
+  .sy-sa-weekend-head .sy-sa-book { margin-bottom: 0; }
+  .sy-sa-weekend-pair { grid-template-columns: 1fr; }
+  .sy-sa-night { padding: 24px 20px 44px; }
+  .sy-sa-night-day { font-size: clamp(96px, 30vw, 150px); }
+  /* Phones: the piece leads at a readable size, its caption follows underneath. */
+  .sy-sa-night-body { grid-template-columns: 1fr; gap: 16px; }
+  .sy-sa-night figure { width: min(78%, 300px); }
+  .sy-sa-night h3 { font-size: 18px; }
+  .sy-sa-night-copy p { font-size: 15px; }
+  body[data-branch="san-antonio"] .sy-agenda .sy-sunday-programming:not(:has(.sy-event-poster)) .sy-agenda-night-copy { grid-template-columns: 1fr; grid-template-areas: "day" "title" "text"; }
+  body[data-branch="san-antonio"] .sy-agenda .sy-sunday-programming:not(:has(.sy-event-poster)) h4 + p { margin-top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sy-sa-book { transition: none; }
+}

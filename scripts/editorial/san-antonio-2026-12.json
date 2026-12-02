@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "authorizer": "Luis",
+  "authorization": "Karina asked on 2026-12-01 to put the San Antonio material shared in the group that morning on the San Antonio page: the 'Primer Aniversario' flyer (Saturday December 5, 8:00 PM, guest artist Ragazzi, reserve on OpenTable), Ragazzi's invitation clip, the 'SUÉLTALO' Saturday flyer and the 'Ya era hora · Viernes de fiesta' clip. Preview only until Luis authorizes production.",
+  "branchId": "san-antonio",
+  "opentable": "https://www.opentable.com/r/sin-yolanda-san-antonio",
+  "anniversary": {
+    "publishFrom": "2026-12-01T18:00:00.000Z",
+    "expiresAt": "2026-12-06T08:00:00.000Z",
+    "date": "2026-12-05",
+    "time": "20:00",
+    "artist": "Ragazzi",
+    "flyer": {"src": "assets/san-antonio-2026-12/primer-aniversario-flyer.webp", "width": 960, "height": 1200},
+    "video": {"src": "assets/san-antonio-2026-12/ragazzi-invitacion.mp4", "poster": "assets/san-antonio-2026-12/ragazzi-invitacion-poster.webp", "width": 576, "height": 1040}
+  },
+  "weekend": {
+    "publishFrom": "2026-12-01T18:00:00.000Z",
+    "friday": {"src": "assets/san-antonio-2026-12/viernes-de-fiesta.mp4", "poster": "assets/san-antonio-2026-12/viernes-de-fiesta-poster.webp", "width": 720, "height": 1280},
+    "saturday": {"src": "assets/san-antonio-2026-12/sueltalo-sabados.webp", "width": 900, "height": 1192}
+  },
+  "files": {
+    "san-antonio.html": "es",
+    "en/san-antonio/index.html": "en"
+  }
+}

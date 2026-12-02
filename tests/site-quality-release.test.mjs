@@ -43,8 +43,9 @@ test('normal package and protected review use the same final bytes with only pre
   assert.equal(normal.qualityBuildIntegrated, true);
   assert.equal(normal.publicationEnabled, false, 'A build is not a production authorization');
   assert.equal(normal.audience, 'production');
-  // 405 quality-release files + 4 Ciudad Juárez inauguration assets (26-nov) + 4 Christmas season assets (28-nov).
-  assert.equal(normal.fileCount, 413); assert.equal(review.fileCount, 413);
+  // 405 quality-release files + 4 Ciudad Juárez inauguration assets (26-nov) + 4 Christmas season assets (28-nov)
+  // + 8 San Antonio December assets (1-dic).
+  assert.equal(normal.fileCount, 421); assert.equal(review.fileCount, 421);
   assert.deepEqual(Object.keys(normal.hashes), Object.keys(review.hashes));
   for (const [file, digest] of Object.entries(normal.hashes)) if (file !== '_headers') assert.equal(review.hashes[file], digest, file);
   assert.doesNotMatch(readFileSync(resolve(out, 'normal/public/_headers'), 'utf8'), /X-Robots-Tag: noindex, nofollow/);

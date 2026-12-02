@@ -1,5 +1,19 @@
 # Forma de trabajar y publicar
 
+### San Antonio · primer aniversario y fin de semana · 1-dic-2026
+
+Karina comparte en el grupo el material de San Antonio: flyer «Primer Aniversario» (sábado 5-dic,
+20:00, artista invitado Ragazzi), el clip de invitación de Ragazzi, el flyer «SUÉLTALO» de los
+sábados y el clip «Viernes de fiesta». Proyector `scripts/editorial/san-antonio-december.mjs` +
+`san-antonio-2026-12.json`: bloque del aniversario bajo el hero (se retira solo el 6-dic 02:00 hora
+Central, también en el navegador) y bloque «Fin de semana en la cantina» antes de la agenda, en
+`san-antonio.html` y `en/san-antonio/index.html`. Sin mención a OpenTable en el texto; el botón
+dice «Reservar mesa». Ajustes de agenda e Instagram sólo para San Antonio. Videos silenciados y en
+reproducción sólo cuando están a la vista; respeta movimiento reducido. Capa del manifiesto
+`scripts/san-antonio-2026-12/`. Revisado por Luis en el enlace fijo de pruebas; **producción
+autorizada por Luis el 1-dic**. Pendiente: las promos de fin de semana no tienen fecha de retiro.
+Rollback por PR que retire el proyector.
+
 ### USA · horarios confirmados por Karina · 29-nov-2026
 
 Karina solicita actualizar el sitio oficial: lunes/martes cerrado; miércoles16:00 hasta el

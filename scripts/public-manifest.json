@@ -450,7 +450,15 @@
     "assets/css/seasonal-christmas.css",
     "assets/js/seasonal-christmas.js",
     "assets/navidad-2026/the-woodlands-christmas-ready.mp4",
-    "assets/navidad-2026/the-woodlands-christmas-ready-poster.webp"
+    "assets/navidad-2026/the-woodlands-christmas-ready-poster.webp",
+    "assets/css/san-antonio-december.css",
+    "assets/js/san-antonio-december.js",
+    "assets/san-antonio-2026-12/primer-aniversario-flyer.webp",
+    "assets/san-antonio-2026-12/ragazzi-invitacion.mp4",
+    "assets/san-antonio-2026-12/ragazzi-invitacion-poster.webp",
+    "assets/san-antonio-2026-12/viernes-de-fiesta.mp4",
+    "assets/san-antonio-2026-12/viernes-de-fiesta-poster.webp",
+    "assets/san-antonio-2026-12/sueltalo-sabados.webp"
   ],
   "assetVersion": "20261008-migration-measurement",
   "reviewPages": []

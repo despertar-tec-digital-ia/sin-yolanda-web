@@ -11,6 +11,7 @@ import {projectApprovedPosadas} from './gdl-posadas.mjs';
 import {projectGdlSpecialHours} from './gdl-special-hours.mjs';
 import {projectCurrentUsaHours} from './current-usa-hours.mjs';
 import {projectChristmas} from './seasonal-christmas.mjs';
+import {projectSaDecember} from './san-antonio-december.mjs';
 
 export function projectPublicSite(root,options) {
   const agenda=projectAllAgendas(root,options);
@@ -23,7 +24,8 @@ export function projectPublicSite(root,options) {
   const posadas=options?.posadas===false?{files:selector.files}:projectApprovedPosadas(root,selector.files,options?.now);
   const specialHours=projectGdlSpecialHours(root,posadas.files,options?.now);
   const christmas=options?.christmas===false?{files:specialHours.files,metadata:null}:projectChristmas(root,specialHours.files,options?.now);
-  const files=christmas.files;
+  const saDecember=options?.saDecember===false?{files:christmas.files,metadata:null}:projectSaDecember(root,christmas.files,options?.now);
+  const files=saDecember.files;
   projectCurrentUsaHours(root,files,options?.now??new Date().toISOString());
   // Preserve the reviewed cascade: the scoped November sheet follows shared UI.
   for (const [file,html] of files) if (html.includes('href="/assets/css/november-agenda.css')) {
@@ -37,7 +39,7 @@ export function projectPublicSite(root,options) {
   const renderDigest=hash(JSON.stringify([...files].map(([file,value])=>[file,hash(value)])));
   files.set('houston.html',files.get('houston.html').replace('class="sy-agenda"',
     'class="sy-agenda" data-agenda-render-digest="'+renderDigest+'"'));
-  const transitions=[agenda.metadata?.nextTransitionAt,eventMedia.metadata?.nextTransitionAt,posadas.metadata?.nextTransitionAt,specialHours.metadata.nextTransitionAt,christmas.metadata?.nextTransitionAt].filter(Boolean).sort();
+  const transitions=[agenda.metadata?.nextTransitionAt,eventMedia.metadata?.nextTransitionAt,posadas.metadata?.nextTransitionAt,specialHours.metadata.nextTransitionAt,christmas.metadata?.nextTransitionAt,saDecember.metadata?.nextTransitionAt].filter(Boolean).sort();
   return {...agenda,files,metadata:{...agenda.metadata,renderDigest,nextTransitionAt:transitions[0]||null,
     ...(eventMedia.metadata?{eventMediaDigest:eventMedia.metadata.digest,
       visibleIds:[...new Set([...(agenda.metadata.visibleIds||[]),...eventMedia.metadata.visibleIds])],nextTransitionAt:transitions[0]||null}: {})},

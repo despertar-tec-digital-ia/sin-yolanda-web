@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "authorization": "Karina asked on 2026-12-01 to put the San Antonio first-anniversary night (Saturday December 5, Ragazzi) and the weekend promos on the San Antonio page; shown only in preview until Luis authorizes production. The anniversary block retires on 2026-12-06 at 2:00 AM Central.",
+  "baselineCommit": "56b01ed9e19bb029bfb4f5e53536f0a7d04c4ffc",
+  "files": {
+    "scripts/public-manifest.json": {
+      "marker": "assets/js/san-antonio-december.js",
+      "beforeSha256": "cf63a5954aa42d8dc9e5a753b3b68fdf506610f7fe76158546c6f2f00533fb30",
+      "afterSha256": "3e36890a891f64d196b7347961708eacb240a8819454eb323b34b859340b2912",
+      "patches": [
+        {
+          "before": "    \"assets/navidad-2026/the-woodlands-christmas-ready-poster.webp\"\n  ],\n",
+          "after": "    \"assets/navidad-2026/the-woodlands-christmas-ready-poster.webp\",\n    \"assets/css/san-antonio-december.css\",\n    \"assets/js/san-antonio-december.js\",\n    \"assets/san-antonio-2026-12/primer-aniversario-flyer.webp\",\n    \"assets/san-antonio-2026-12/ragazzi-invitacion.mp4\",\n    \"assets/san-antonio-2026-12/ragazzi-invitacion-poster.webp\",\n    \"assets/san-antonio-2026-12/viernes-de-fiesta.mp4\",\n    \"assets/san-antonio-2026-12/viernes-de-fiesta-poster.webp\",\n    \"assets/san-antonio-2026-12/sueltalo-sabados.webp\"\n  ],\n"
+        }
+      ]
+    }
+  }
+}

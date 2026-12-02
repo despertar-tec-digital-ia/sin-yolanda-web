@@ -1,5 +1,23 @@
 # Forma de trabajar y publicar
 
+### USA · Menú Marinero en las cartas · 1-dic-2026
+
+Karina pide (vía Luis) integrar el «Menú Marinero» a las cartas de las sucursales USA abiertas.
+Luis decide: las cuatro (Houston, The Woodlands, San Antonio ES/EN y El Paso), mismos platillos y
+precios en todas, nombres y precios tal como vienen impresos; en las cartas en español las
+descripciones van traducidas por DDTIA (pendiente que Karina las revise). San Diego y Ciudad Juárez
+no abren y quedan fuera. Proyector `scripts/editorial/menu-marinero.mjs` + `menu-marinero.json`:
+una sección `#marinero` con el diseño del impreso (tipografía azul, barra de ostiones turquesa con
+fondo más profundo para que el texto blanco se lea, ilustraciones recortadas del arte), después de
+«Food» y con sus enlaces en la barra de categorías y el índice; la búsqueda la trata como cualquier
+otro grupo. En las cartas de texto de DDTIA, retoques opt-in (`data-menu-polish`): idioma y moneda
+bajo el título, barra de categorías desplazable sin ensanchar la página, buscador subrayado con un
+solo botón para borrar, y al borrar la búsqueda (Esc o «Borrar») el lector regresa al platillo que
+veía. «Food & drinks» intacto. El Paso (visor de imágenes) sólo recibe la sección. Capa del
+manifiesto `scripts/menu-marinero-2026-12/`, encadenada antes de la de San Antonio. Revisado por
+Luis en el enlace fijo de pruebas; **producción autorizada por Luis el 1-dic**. Rollback por PR que
+retire el proyector.
+
 ### San Antonio · primer aniversario y fin de semana · 1-dic-2026
 
 Karina comparte en el grupo el material de San Antonio: flyer «Primer Aniversario» (sábado 5-dic,

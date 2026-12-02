@@ -1,0 +1,82 @@
+/* Text menus built by DDTIA (Houston, The Woodlands, San Antonio ES/EN): small finishing touches that bring
+   the digital menu closer to the printed one. Layout, content and the "Food & drinks" title stay as they are. */
+.digital-menu-page[data-menu-polish] {
+  --polish-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0l1.6 7.4L19 2.2l-3 7 7.6-.2-6.4 4 6.2 4.4-7.6-.6 3 7.2-5.6-5.4L12 24l-1.4-7.4L5 21.8l3-7.2-7.6.6 6.2-4.4L.2 7l7.6.2-3-7 5.6 5.2z'/%3E%3C/svg%3E");
+}
+
+/* Heading: language and currency sit under the title as one quiet line, not floating at the far right.
+   "English"/"Español" alone repeats what the page already is, so only the currency (and the language switch,
+   where a second language exists) remains visible. */
+.digital-menu-page[data-menu-polish] .digital-menu-heading { display: block; }
+.digital-menu-page[data-menu-polish] .digital-menu-locale {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 18px;
+  font-size: 0; text-align: left;
+}
+.digital-menu-page[data-menu-polish] .digital-menu-locale > span {
+  display: inline-flex; align-items: center; gap: 10px; margin: 0;
+  color: var(--local-brand); font: 700 15px/1.4 LocalSlab, Georgia, serif;
+}
+.digital-menu-page[data-menu-polish] .digital-menu-locale > span::before {
+  content: ""; width: 14px; height: 14px; background: currentColor;
+  -webkit-mask: var(--polish-star) center / contain no-repeat; mask: var(--polish-star) center / contain no-repeat;
+}
+.digital-menu-page[data-menu-polish] .digital-menu-languages { font-size: 14px; }
+
+/* Category bar: section names set like the printed section titles; the active link is underlined in brand colour. */
+.digital-menu-page[data-menu-polish] .digital-menu-tools nav a {
+  font: 400 21px/1 LocalDisplay, sans-serif; letter-spacing: .02em; text-transform: uppercase;
+  text-decoration: none; border-bottom: 3px solid transparent; transition: color 140ms ease, border-color 140ms ease;
+}
+.digital-menu-page[data-menu-polish] .digital-menu-tools nav a:hover,
+.digital-menu-page[data-menu-polish] .digital-menu-tools nav a:focus-visible { color: var(--local-brand); border-bottom-color: var(--local-brand); }
+
+/* The bar never widens the page: on narrow screens it slides sideways within its own width. */
+.digital-menu-page[data-menu-polish] .digital-menu-tools nav { min-width: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.digital-menu-page[data-menu-polish] .digital-menu-tools nav::-webkit-scrollbar { display: none; }
+.digital-menu-page[data-menu-polish] .digital-menu-tools nav a { flex: none; white-space: nowrap; }
+@media (max-width: 760px) {
+  .digital-menu-page[data-menu-polish] .digital-menu-tools nav a { font-size: 18px; }
+}
+
+/* Search: an underlined field with a magnifier instead of a bare box. */
+.digital-menu-page[data-menu-polish] .digital-menu-tools input {
+  border: 0; border-bottom: 2px solid var(--menu-ink, #242424); border-radius: 0; background-color: transparent;
+  padding-left: 30px; font: 400 16px/1.4 LocalSlab, Georgia, serif;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E") 2px 50% / 18px no-repeat;
+}
+.digital-menu-page[data-menu-polish] .digital-menu-tools input:focus,
+.digital-menu-page[data-menu-polish] .digital-menu-tools input:focus-visible { outline: none; border-bottom: 3px solid var(--local-brand); box-shadow: none; }
+/* One way to clear: the menu's own button; the browser's extra "×" is hidden. */
+.digital-menu-page[data-menu-polish] .digital-menu-tools input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
+.digital-menu-page[data-menu-polish] [data-search-status] { text-align: left; }
+
+/* "All categories": the browser's triangle becomes the menu's star, turning when open. */
+.digital-menu-page[data-menu-polish] .digital-menu-index summary {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; list-style: none;
+  color: var(--local-brand); font: 700 15px/1.4 LocalSlab, Georgia, serif;
+}
+.digital-menu-page[data-menu-polish] .digital-menu-index summary::-webkit-details-marker { display: none; }
+.digital-menu-page[data-menu-polish] .digital-menu-index summary::before {
+  content: ""; width: 16px; height: 16px; background: currentColor; transition: transform 200ms ease;
+  -webkit-mask: var(--polish-star) center / contain no-repeat; mask: var(--polish-star) center / contain no-repeat;
+}
+.digital-menu-page[data-menu-polish] .digital-menu-index details[open] summary::before { transform: rotate(45deg); }
+.digital-menu-page[data-menu-polish] .digital-menu-index nav strong { color: var(--local-brand); font-family: LocalDisplay, sans-serif; font-weight: 400; font-size: 20px; letter-spacing: .02em; text-transform: uppercase; }
+
+/* Houston's text menu had lost the printed menu's voice: stamped capitals for dish names and the star beside
+   each section title. The Woodlands and San Antonio already carry both. */
+.digital-menu-page[data-menu-polish][data-branch="houston"] .digital-menu-item h4 { text-transform: uppercase; letter-spacing: .045em; }
+.digital-menu-page[data-menu-polish][data-branch="houston"] .digital-menu-section:not(.digital-style-table) > h3 {
+  display: flex; align-items: center; justify-content: center; gap: .32em; text-align: center;
+}
+.digital-menu-page[data-menu-polish][data-branch="houston"] .digital-menu-section:not(.digital-style-table) > h3::before,
+.digital-menu-page[data-menu-polish][data-branch="houston"] .digital-menu-section:not(.digital-style-table) > h3::after {
+  content: ""; flex: none; width: .55em; height: .55em; background: currentColor;
+  -webkit-mask: var(--polish-star) center / contain no-repeat; mask: var(--polish-star) center / contain no-repeat;
+}
+.digital-menu-page[data-menu-polish][data-branch="houston"] .digital-menu-section:not(.digital-style-table) > h3::after { transform: rotate(20deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .digital-menu-page[data-menu-polish] .digital-menu-index summary::before,
+  .digital-menu-page[data-menu-polish] .digital-menu-tools nav a { transition: none; }
+}

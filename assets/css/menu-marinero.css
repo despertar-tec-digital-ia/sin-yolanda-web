@@ -1,0 +1,83 @@
+/* Menu Marinero, USA December 2026: the section keeps its own printed artwork's look inside every menu —
+   cobalt display type, a turquoise oyster bar, line-drawn sea creatures — and nothing outside #marinero changes. */
+.sy-mar {
+  --mar-blue: #3c64aa; --mar-sea: #32bed2; --mar-sea-deep: #117f95; --mar-coral: #c85a32; --mar-ink: #464646;
+  --mar-display: LocalDisplay, var(--landing-display, HoustonDisplay), Impact, sans-serif;
+  --mar-text: LocalSlab, HoustonSlab, Georgia, serif;
+  position: relative; overflow: hidden; margin: 48px 0 0; padding: clamp(56px, 7vw, 96px) 20px clamp(40px, 5vw, 64px);
+  background: #fff; color: var(--mar-ink); scroll-margin-top: 140px;
+}
+.sy-mar[hidden] { display: none; }
+.sy-mar-inner { position: relative; max-width: 1140px; margin: 0 auto; }
+.sy-mar .local-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sy-mar-art { position: absolute; display: block; height: auto; mix-blend-mode: multiply; pointer-events: none; user-select: none; }
+
+/* Masthead: brand above, the menu's name in cobalt, the crab climbing in from the corner. */
+.sy-mar-head { text-align: center; margin-bottom: clamp(40px, 5vw, 64px); }
+.sy-mar-brand { margin: 0; color: var(--mar-coral); font: 400 clamp(24px, 2.6vw, 32px)/1 var(--mar-display); letter-spacing: .06em; text-transform: uppercase; }
+.sy-mar h2 { margin: 6px 0 0; color: var(--mar-blue); font: 400 clamp(68px, 10vw, 128px)/.86 var(--mar-display); text-transform: uppercase; }
+.sy-mar-art--crab { top: -40px; right: -36px; width: clamp(120px, 15vw, 200px); }
+
+/* Sections: the title stands in its own column like the printed page, dishes in three columns beside it. */
+.sy-mar-sec { position: relative; display: grid; grid-template-columns: minmax(180px, 250px) minmax(0, 1fr); gap: 24px clamp(24px, 4vw, 56px); margin-top: clamp(36px, 4vw, 56px); }
+.sy-mar-sec[hidden] { display: none; }
+.sy-mar-side { position: relative; }
+.sy-mar h3 { margin: 0; color: var(--mar-blue); font-family: var(--mar-display); font-weight: 400; line-height: .9; text-transform: uppercase; }
+.sy-mar h3 span { display: block; }
+.sy-mar-t-lg { font-size: clamp(54px, 6vw, 80px); }
+.sy-mar-t-sm { font-size: clamp(30px, 3.2vw, 42px); }
+.sy-mar-art--fish { position: relative; width: min(100%, 230px); margin: 28px 0 0 -20%; }
+.sy-mar-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px clamp(20px, 2.6vw, 36px); align-content: start; }
+.sy-mar-item[hidden] { display: none; }
+.sy-mar-item h4 { margin: 0; color: var(--mar-blue); font: 400 clamp(22px, 2vw, 26px)/1 var(--mar-display); letter-spacing: .015em; text-transform: uppercase; }
+.sy-mar-desc { margin: 8px 0 0; font: 400 15px/1.5 var(--mar-text); }
+.sy-mar-price { margin: 6px 0 0; color: var(--mar-blue); font: 400 21px/1 var(--mar-display); text-align: right; }
+.sy-mar-variants { display: flex; flex-wrap: wrap; align-items: center; margin: 10px 0 0; color: var(--mar-blue); font: 400 18px/1 var(--mar-display); text-transform: uppercase; letter-spacing: .02em; }
+.sy-mar-variants div { display: flex; gap: 6px; }
+.sy-mar-variants div + div::before { content: ""; width: 2px; height: 1em; margin: 0 10px; background: currentColor; opacity: .7; }
+.sy-mar-variants dt, .sy-mar-variants dd { margin: 0; font-weight: 400; }
+
+/* Hot cocktails: two dishes, with the shrimp swimming past on the right. */
+.sy-mar-sec--hot .sy-mar-items { grid-template-columns: repeat(2, minmax(0, 300px)); }
+.sy-mar-art--shrimp { right: -40px; bottom: -40px; width: clamp(150px, 18vw, 240px); }
+
+/* Oyster and shellfish bar: a hand-painted turquoise band, everything in white on it. */
+.sy-mar-sec--oysters {
+  margin-top: clamp(48px, 6vw, 80px); padding: clamp(36px, 4vw, 56px) clamp(24px, 4vw, 56px);
+  /* The artwork's bright turquoise as the painted edge, a deeper sea behind the text so white stays readable. */
+  background: linear-gradient(var(--mar-sea-deep), var(--mar-sea-deep)) padding-box, var(--mar-sea); border: 10px solid transparent; color: #fff;
+  clip-path: polygon(0 3%, 6% 0, 18% 2%, 31% 0, 47% 1.5%, 62% 0, 78% 2%, 91% .5%, 100% 2.5%, 99.4% 30%, 100% 62%, 99.2% 97%, 88% 100%, 71% 98%, 55% 100%, 39% 98.5%, 22% 100%, 8% 98%, 0 99.5%, .6% 68%, 0 34%);
+}
+.sy-mar-sec--oysters h3, .sy-mar-sec--oysters h4, .sy-mar-sec--oysters .sy-mar-price { color: #fff; }
+.sy-mar-sec--oysters .sy-mar-desc { color: #fff; }
+.sy-mar-sec--oysters .sy-mar-items { grid-template-columns: repeat(2, minmax(0, 1fr)); align-self: center; }
+.sy-mar-sec--oysters .sy-mar-side { align-self: center; }
+
+/* Allergy notice with the two oysters at its sides, as on the printed page. */
+.sy-mar-notice { position: relative; display: grid; grid-template-columns: 110px minmax(0, 1fr) 110px; align-items: center; gap: 24px; margin-top: clamp(32px, 4vw, 48px); }
+.sy-mar-notice div { max-width: 74ch; font: 400 13px/1.55 var(--mar-text); }
+.sy-mar-notice p { margin: 0 0 6px; }
+.sy-mar-notice .sy-mar-art { position: static; width: 100%; }
+
+@media (max-width: 1000px) {
+  .sy-mar-sec { grid-template-columns: 1fr; }
+  .sy-mar-side { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  .sy-mar h3 span { display: inline; }
+  .sy-mar-t-lg, .sy-mar-t-sm { font-size: clamp(40px, 7vw, 60px); }
+  .sy-mar-art--fish { width: 150px; margin: 0 -10px 0 0; }
+  .sy-mar-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .sy-mar { padding-inline: 18px; }
+  .sy-mar-art--crab { top: -24px; right: -40px; width: 120px; }
+  .sy-mar h3 span { display: block; }
+  .sy-mar-t-lg { font-size: 52px; }
+  .sy-mar-t-sm { font-size: 30px; }
+  .sy-mar-art--fish { width: 120px; }
+  .sy-mar-items, .sy-mar-sec--hot .sy-mar-items, .sy-mar-sec--oysters .sy-mar-items { grid-template-columns: 1fr; gap: 24px; }
+  .sy-mar-art--shrimp { position: relative; right: auto; bottom: auto; justify-self: end; width: 150px; margin: -10px -24px 0 0; }
+  .sy-mar-notice { grid-template-columns: 1fr; }
+  /* Tall band on phones: the painted edge stays a few pixels deep instead of slanting. */
+  .sy-mar-sec--oysters { border-width: 7px; clip-path: polygon(0 1%, 8% 0, 26% .7%, 44% 0, 63% .8%, 81% 0, 100% .9%, 99.2% 50%, 100% 99%, 84% 100%, 62% 99.3%, 41% 100%, 19% 99.2%, 0 100%, .8% 50%); }
+  .sy-mar-notice .sy-mar-art { display: none; }
+}

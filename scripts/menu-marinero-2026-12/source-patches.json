@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "authorization": "Karina asked via Luis on 2026-12-01 to add the Menu Marinero to the open USA branches' menus (Houston, The Woodlands, San Antonio, El Paso); preview only until Luis authorizes production. Luis also asked (2026-12-01) for small design touches on the DDTIA text menus, closer to the printed menus, without breaking anything.",
+  "baselineCommit": "6e46d2fae59ca2f9b03be387f5efae3f0725cbd7",
+  "files": {
+    "scripts/public-manifest.json": {
+      "marker": "assets/css/menu-marinero.css",
+      "beforeSha256": "3e36890a891f64d196b7347961708eacb240a8819454eb323b34b859340b2912",
+      "afterSha256": "e0f21293455948f36be86debf82c11cebb52493f6ba7bb681f861be2ad5ca95b",
+      "patches": [
+        {
+          "before": "    \"assets/san-antonio-2026-12/sueltalo-sabados.webp\"\n  ],\n",
+          "after": "    \"assets/san-antonio-2026-12/sueltalo-sabados.webp\",\n    \"assets/css/menu-marinero.css\",\n    \"assets/css/menu-text-polish.css\",\n    \"assets/js/menu-search-polish.js\",\n    \"assets/menu-marinero-2026-12/crab.webp\",\n    \"assets/menu-marinero-2026-12/fish.webp\",\n    \"assets/menu-marinero-2026-12/shrimp.webp\",\n    \"assets/menu-marinero-2026-12/oyster-l.webp\",\n    \"assets/menu-marinero-2026-12/oyster-r.webp\"\n  ],\n"
+        }
+      ]
+    }
+  }
+}

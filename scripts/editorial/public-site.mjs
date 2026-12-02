@@ -9,6 +9,7 @@ import {projectApprovedBooking} from './booking-approved.mjs';
 import {projectEventMedia} from './event-media.mjs';
 import {projectApprovedPosadas} from './gdl-posadas.mjs';
 import {projectGdlSpecialHours} from './gdl-special-hours.mjs';
+import {projectCurrentGdlHours} from './current-gdl-hours.mjs';
 import {projectCurrentUsaHours} from './current-usa-hours.mjs';
 import {projectChristmas} from './seasonal-christmas.mjs';
 import {projectSaDecember} from './san-antonio-december.mjs';
@@ -28,7 +29,9 @@ export function projectPublicSite(root,options) {
   const saDecember=options?.saDecember===false?{files:christmas.files,metadata:null}:projectSaDecember(root,christmas.files,options?.now);
   const marinero=options?.marinero===false?{files:saDecember.files,metadata:null}:projectMarinero(root,saDecember.files,options?.now);
   const files=marinero.files;
-  projectCurrentUsaHours(root,files,options?.now??new Date().toISOString());
+  const now=options?.now??new Date().toISOString();
+  projectCurrentUsaHours(root,files,now);
+  projectCurrentGdlHours(root,files,now,{posadas:Boolean(posadas.metadata)});
   // Preserve the reviewed cascade: the scoped November sheet follows shared UI.
   for (const [file,html] of files) if (html.includes('href="/assets/css/november-agenda.css')) {
     const sheet=html.match(/<link rel="stylesheet" href="\/assets\/css\/november-agenda\.css[^>]*>/)?.[0];

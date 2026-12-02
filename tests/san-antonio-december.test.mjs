@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {projectSaDecember, loadSaDecember} from '../scripts/editorial/san-antonio-december.mjs';
 import {saDecemberSource, restoreSaDecemberSource} from '../scripts/san-antonio-2026-12/source-contract.mjs';
+import {restoreMarineroSource} from '../scripts/menu-marinero-2026-12/source-contract.mjs';
 import {createHash} from 'node:crypto';
 
 const root = resolve(import.meta.dirname, '..');
@@ -59,7 +60,8 @@ test('the Friday clip carries no audio track; clips stay light', () => {
 
 test('the San Antonio December layer restores exact earlier manifest bytes', () => {
   for (const [file, entry] of Object.entries(saDecemberSource.files)) {
-    const source = readFileSync(resolve(root, file), 'utf8');
+    // The newer Menu Marinero layer is peeled first, as the restore chain does.
+    const source = restoreMarineroSource(file, readFileSync(resolve(root, file), 'utf8'));
     assert.equal(hash(source), entry.afterSha256, file);
     assert.equal(hash(restoreSaDecemberSource(file, source)), entry.beforeSha256, file);
     assert.throws(() => restoreSaDecemberSource(file, source + entry.patches[0].after), /ambiguous/);

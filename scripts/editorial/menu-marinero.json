@@ -1,0 +1,287 @@
+{
+  "version": 1,
+  "authorizer": "Luis",
+  "authorization": "Karina asked (via Luis, 2026-12-01) to add the 'Menu Marinero' to the existing menus of the open USA branches. Luis decided on 2026-12-01: all four open branches (Houston, The Woodlands, San Antonio, El Paso), same dishes and prices everywhere, dish names and prices exactly as printed, Spanish menus get descriptions translated by DDTIA for Karina to review. San Diego and Ciudad Juárez are not open and are excluded. Preview only until Luis authorizes production.",
+  "source": "Sin Yolanda 'Menu Marinero' artwork (English), shared 2026-12-01; transcribed as printed.",
+  "publishFrom": "2026-12-01T18:00:00.000Z",
+  "copy": {
+    "en": {
+      "groupLabel": "Menu Marinero",
+      "sections": {
+        "tostadas": "Tostadas and Ceviche",
+        "hot": "Hot Cocktails and Broths",
+        "oysters": "Oyster and Shellfish Bar"
+      },
+      "variants": {
+        "Plate": "Plate",
+        "Tostada": "Tostada",
+        "Habanero": "Habanero",
+        "Strawberry": "Strawberry"
+      },
+      "notice": "<strong>Food allergy &amp; safety notice.</strong> Our food may contain common allergens, including milk, eggs, fish, shellfish, tree nuts, wheat, soy, and sesame. Please inform your server of any allergies before ordering. We cannot guarantee allergen-free food. Consuming raw or undercooked meats, seafood, shellfish, or eggs may increase your risk of foodborne illness.",
+      "parties": "<strong>Large parties:</strong> A 20% service charge will be added to parties of 6 or more guests.",
+      "titles": {
+        "tostadas": [
+          [
+            "Tostadas",
+            "lg"
+          ],
+          [
+            "and ceviche",
+            "sm"
+          ]
+        ],
+        "hot": [
+          [
+            "Hot cocktails",
+            "sm"
+          ],
+          [
+            "and broths",
+            "lg"
+          ]
+        ],
+        "oysters": [
+          [
+            "Oyster and",
+            "sm"
+          ],
+          [
+            "shellfish",
+            "lg"
+          ],
+          [
+            "bar",
+            "sm"
+          ]
+        ]
+      }
+    },
+    "es": {
+      "groupLabel": "Menú Marinero",
+      "sections": {
+        "tostadas": "Tostadas y ceviches",
+        "hot": "Cócteles calientes y caldos",
+        "oysters": "Barra de ostiones y mariscos"
+      },
+      "variants": {
+        "Plate": "Plato",
+        "Tostada": "Tostada",
+        "Habanero": "Habanero",
+        "Strawberry": "Fresa"
+      },
+      "notice": "<strong>Aviso sobre alergias e inocuidad.</strong> Nuestros platillos pueden contener alérgenos comunes, como leche, huevo, pescado, mariscos, nueces, trigo, soya y ajonjolí. Informa a tu mesero sobre cualquier alergia antes de ordenar. No podemos garantizar alimentos libres de alérgenos. Consumir carnes, pescados, mariscos o huevos crudos o poco cocidos puede aumentar el riesgo de enfermedades transmitidas por alimentos.",
+      "parties": "<strong>Grupos grandes:</strong> se agrega un cargo por servicio del 20% a grupos de 6 personas o más.",
+      "titles": {
+        "tostadas": [
+          [
+            "Tostadas",
+            "lg"
+          ],
+          [
+            "y ceviches",
+            "sm"
+          ]
+        ],
+        "hot": [
+          [
+            "Cócteles calientes",
+            "sm"
+          ],
+          [
+            "y caldos",
+            "lg"
+          ]
+        ],
+        "oysters": [
+          [
+            "Barra de",
+            "sm"
+          ],
+          [
+            "ostiones",
+            "lg"
+          ],
+          [
+            "y mariscos",
+            "sm"
+          ]
+        ]
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "grilled-octopus",
+      "section": "tostadas",
+      "name": "Grilled Octopus “Sin Yolanda”",
+      "price": "32.50",
+      "en": "9 oz of our house-style grilled octopus, served with a side of mixed greens and vegetables lightly seasoned with fine herbs.",
+      "es": "9 oz de pulpo a la parrilla al estilo de la casa, acompañado de hojas verdes y verduras ligeramente sazonadas con finas hierbas."
+    },
+    {
+      "id": "shrimp-ceviche",
+      "section": "tostadas",
+      "name": "Shrimp Ceviche “Pa’ Crudear”",
+      "variants": [
+        [
+          "Plate",
+          "18"
+        ],
+        [
+          "Tostada",
+          "12"
+        ]
+      ],
+      "en": "Fresh shrimp, cucumber, onion, and cilantro marinated in Clamato with our special blend of house black sauces and spices.",
+      "es": "Camarón fresco, pepino, cebolla y cilantro marinados en Clamato con nuestra mezcla especial de salsas negras de la casa y especias."
+    },
+    {
+      "id": "vuelve-a-la-vida",
+      "section": "tostadas",
+      "name": "Vuelve a la Vida (Mixed Seafood Cocktail)",
+      "variants": [
+        [
+          "Plate",
+          "18"
+        ],
+        [
+          "Tostada",
+          "12"
+        ]
+      ],
+      "en": "Shrimp, octopus, fresh oyster, and scallop in a lime base, Clamato, pico de gallo, and house sauce.",
+      "es": "Camarón, pulpo, ostión fresco y callo de hacha en base de limón, Clamato, pico de gallo y salsa de la casa."
+    },
+    {
+      "id": "coastal-ceviche",
+      "section": "tostadas",
+      "name": "Coastal Ceviche",
+      "variants": [
+        [
+          "Plate",
+          "18"
+        ],
+        [
+          "Tostada",
+          "12"
+        ]
+      ],
+      "en": "White fish cured in lime, tossed with tomato, onion, cilantro, and shredded carrot.",
+      "es": "Pescado blanco curado en limón, mezclado con jitomate, cebolla, cilantro y zanahoria rallada."
+    },
+    {
+      "id": "tuna-tostada",
+      "section": "tostadas",
+      "name": "Tuna Tostada “Sin Yolanda”",
+      "variants": [
+        [
+          "Habanero",
+          "11"
+        ],
+        [
+          "Strawberry",
+          "11"
+        ]
+      ],
+      "en": "Diced tuna with mango, pineapple, cucumber, avocado, and onion in a citrus sauce with a touch of sweet habanero.",
+      "es": "Atún en cubos con mango, piña, pepino, aguacate y cebolla en salsa cítrica con un toque de habanero dulce."
+    },
+    {
+      "id": "seared-tuna-papatinas",
+      "section": "tostadas",
+      "name": "Seared Tuna with Papatinas",
+      "price": "11",
+      "en": "Thin slices of fresh tuna with crispy papatinas (thin fried potato crisps), bathed in chiltepín sauce and avocado cream.",
+      "es": "Láminas de atún fresco con papatinas crujientes (papas fritas muy delgadas), bañadas en salsa de chiltepín y crema de aguacate."
+    },
+    {
+      "id": "green-aguachile",
+      "section": "tostadas",
+      "name": "Green Aguachile",
+      "price": "19.50",
+      "en": "7 oz of butterflied shrimp, thinly sliced red onion, half-moon cucumbers, fresh lime juice, and freshly ground black pepper.",
+      "es": "7 oz de camarón en mariposa, cebolla morada fileteada, pepino en medias lunas, jugo de limón fresco y pimienta negra recién molida."
+    },
+    {
+      "id": "roasted-watermelon-aguachile",
+      "section": "tostadas",
+      "name": "Roasted Watermelon Aguachile",
+      "price": "20",
+      "en": "7 oz of butterflied shrimp in a roasted chili sauce, topped with avocado and watermelon slices.",
+      "es": "7 oz de camarón en mariposa en salsa de chiles tatemados, con aguacate y rebanadas de sandía."
+    },
+    {
+      "id": "warm-shrimp-cocktail",
+      "section": "hot",
+      "name": "Warm Shrimp Cocktail",
+      "price": "14",
+      "en": "Shrimp with tomato, onion, cilantro, avocado, and piping hot fish broth.",
+      "es": "Camarón con jitomate, cebolla, cilantro, aguacate y caldo de pescado bien caliente."
+    },
+    {
+      "id": "caldo-michi",
+      "section": "hot",
+      "name": "Traditional Caldo Michi",
+      "price": "14",
+      "en": "Fish broth with squash, carrot, chayote, tomato, onion, garlic, and fresh cilantro.",
+      "es": "Caldo de pescado con calabaza, zanahoria, chayote, jitomate, cebolla, ajo y cilantro fresco."
+    },
+    {
+      "id": "fresh-oysters",
+      "section": "oysters",
+      "name": "Fresh Oysters",
+      "price": "21",
+      "en": "On the half shell over ice, with lime, sea salt, and house black sauce.",
+      "es": "En media concha sobre hielo, con limón, sal de mar y salsa negra de la casa."
+    },
+    {
+      "id": "shucked-oysters",
+      "section": "oysters",
+      "name": "Shucked Oysters",
+      "price": "23",
+      "en": "With red onion, cilantro, cucumber, a touch of soy sauce, and lime.",
+      "es": "Con cebolla morada, cilantro, pepino, un toque de salsa de soya y limón."
+    },
+    {
+      "id": "grilled-oysters-garlic-butter",
+      "section": "oysters",
+      "name": "Grilled Oysters with Garlic Butter",
+      "price": "25",
+      "en": "Fire grilled and bathed in garlic butter and herbs.",
+      "es": "Asados al fuego y bañados en mantequilla de ajo y hierbas."
+    },
+    {
+      "id": "oysters-rockefeller",
+      "section": "oysters",
+      "name": "Oysters Rockefeller",
+      "price": "27",
+      "en": "Baked with spinach, butter, fine herbs, and broiled until golden.",
+      "es": "Horneados con espinaca, mantequilla y finas hierbas, y gratinados hasta dorar."
+    }
+  ],
+  "pages": {
+    "houston/menu/index.html": {
+      "language": "en",
+      "prefix": "hou"
+    },
+    "the-woodlands/menu/index.html": {
+      "language": "es",
+      "prefix": "tw"
+    },
+    "san-antonio/menu/index.html": {
+      "language": "es",
+      "prefix": "sa"
+    },
+    "en/san-antonio/menu/index.html": {
+      "language": "en",
+      "prefix": "sa"
+    },
+    "el-paso/menu/index.html": {
+      "language": "en",
+      "prefix": "ep",
+      "standalone": true
+    }
+  },
+  "design": "The section keeps the Menu Marinero artwork's own look (Luis, 2026-12-01): blue display type, turquoise oyster bar, line-drawn sea creatures cropped from the artwork."
+}

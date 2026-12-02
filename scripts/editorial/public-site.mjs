@@ -31,7 +31,7 @@ export function projectPublicSite(root,options) {
   const files=marinero.files;
   const now=options?.now??new Date().toISOString();
   projectCurrentUsaHours(root,files,now);
-  projectCurrentGdlHours(root,files,now,{posadas:Boolean(posadas.metadata)});
+  projectCurrentGdlHours(root,files,now,{posadas:Boolean(posadas.metadata?.active)});
   // Preserve the reviewed cascade: the scoped November sheet follows shared UI.
   for (const [file,html] of files) if (html.includes('href="/assets/css/november-agenda.css')) {
     const sheet=html.match(/<link rel="stylesheet" href="\/assets\/css\/november-agenda\.css[^>]*>/)?.[0];

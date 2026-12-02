@@ -113,7 +113,9 @@ test('the shared scheduler keeps New Year closure after Posadas archives and fin
   const discovery = JSON.parse(ended.files.get('discovery.json') ?? read('discovery.json'));
   const location = discovery.locations.find(item => item.id === 'san-ignacio');
   assert.equal(location.specialOpeningHoursSpecification, undefined);
-  assert.deepEqual(location.openingHoursSpecification, gdlHoursSpecification());
+  const [closed, wednesday, thursdayToSaturday] = gdlHoursSpecification();
+  assert.deepEqual(location.openingHoursSpecification, [closed,
+    {...wednesday, dayOfWeek: [...wednesday.dayOfWeek, ...thursdayToSaturday.dayOfWeek]}]);
 });
 
 test('an open or cached page retires rows individually and preserves unrelated schema until the final closure ends', () => {

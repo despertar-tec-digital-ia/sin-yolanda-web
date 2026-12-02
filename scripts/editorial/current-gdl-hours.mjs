@@ -27,10 +27,11 @@ export function projectCurrentGdlHours(root, files, now, {posadas = true} = {}) 
   const registryPath = 'assets/js/public-data.js';
   if (!files.has(registryPath)) files.set(registryPath, readFileSync(resolve(root, registryPath), 'utf8'));
   updateFile(files, registryPath, JSON.stringify(gdlHours.summary), JSON.stringify(summary));
-  const discovery = JSON.parse(files.get('discovery.json'));
+  const discoveryPath = 'discovery.json';
+  const discovery = JSON.parse(files.get(discoveryPath) ?? readFileSync(resolve(root, discoveryPath), 'utf8'));
   const matches = discovery.locations.filter(location => location.id === gdlHours.branchId);
   assert.equal(matches.length, 1, 'Expected one Guadalajara discovery location');
   assert.deepEqual(matches[0].openingHoursSpecification, gdlHoursSpecification());
   matches[0].openingHoursSpecification = specification;
-  files.set('discovery.json', JSON.stringify(discovery, null, 2) + '\n');
+  files.set(discoveryPath, JSON.stringify(discovery, null, 2) + '\n');
 }

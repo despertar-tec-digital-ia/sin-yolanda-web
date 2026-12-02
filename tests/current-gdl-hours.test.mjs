@@ -33,3 +33,10 @@ test('only Guadalajara regular hours move to Wednesday–Saturday 19:00–03:00'
   assert.deepEqual(JSON.parse(after.get('discovery.json')).locations.filter(l => l.id !== 'san-ignacio'),
     JSON.parse(before.get('discovery.json')).locations.filter(l => l.id !== 'san-ignacio'));
 });
+
+test('the regular hours survive after Posadas and the holiday closures expire', () => {
+  const after = project('2027-01-03T07:00:00.000Z');
+  assert.match(after.get('guadalajara.html'), /<dt>Miércoles a sábado<\/dt>/);
+  assert.doesNotMatch(after.get('guadalajara/posadas/index.html'), /<dt>Miércoles a sábado<\/dt>/);
+  assert.equal(branch(after.get('discovery.json')).openingHoursSpecification[1].closes, '03:00');
+});

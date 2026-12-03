@@ -20,7 +20,7 @@
   "extension": {
     "authorizer": "Luis",
     "approvedAt": "2026-12-03T22:30:00.000Z",
-    "authorization": "Luis pidió el 3-dic el widget de OpenTable en todas las sucursales que usan OpenTable. Primero en el enlace de pruebas; producción sólo con su autorización.",
+    "authorization": "Luis pidió el 3-dic el widget de OpenTable en todas las sucursales que usan OpenTable y, tras tenerlo en el enlace de pruebas, autorizó publicarlo en producción.",
     "branches": [
       "san-antonio",
       "the-woodlands",

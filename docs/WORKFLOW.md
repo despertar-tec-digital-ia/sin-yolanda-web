@@ -1,5 +1,14 @@
 # Forma de trabajar y publicar
 
+### OpenTable en todas las sucursales · 3-dic-2026
+
+Luis pide el widget de Houston en todas las sedes con OpenTable: San Antonio (1484191), The Woodlands
+(1503490) y El Paso (1559290). Se reutilizan los activos ya revisados; `approved-booking.json` gana
+`extension` con autorización y fecha propias, así Houston conserva su historia exacta. Los tres RID se
+abrieron en OpenTable y corresponden a su ciudad. Formulario real revisado sin reservar. Enlace de
+pruebas: `opentable-todas-20261203`. Producción sólo con autorización. Guadalajara y Ciudad Juárez no
+usan OpenTable. Regla para sedes nuevas → `docs/SITE-QUALITY.md`.
+
 ### USA · Menú Marinero en las cartas · 1-dic-2026
 
 Karina pide (vía Luis) integrar el «Menú Marinero» a las cartas de las sucursales USA abiertas.

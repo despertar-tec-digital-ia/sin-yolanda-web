@@ -21,7 +21,7 @@ export function projectPublicSite(root,options) {
   const social=projectApprovedSocialFeed(root,agenda.files);
   if(!social.metadata)return agenda;
   const motion=projectApprovedSocialMotion(root,social.files);
-  const booking=options?.booking===false?{files:motion.files}:projectApprovedBooking(root,motion.files);
+  const booking=options?.booking===false?{files:motion.files}:projectApprovedBooking(root,motion.files,options?.now);
   const ui=options?.ui===false?{files:booking.files}:projectApprovedUi(root,booking.files);
   const selector=options?.selector===false?{files:ui.files}:projectApprovedSelector(root,ui.files);
   const posadas=options?.posadas===false?{files:selector.files}:projectApprovedPosadas(root,selector.files,options?.now);

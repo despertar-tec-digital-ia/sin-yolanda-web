@@ -16,5 +16,15 @@
   "inputs": {
     "scripts/editorial/opentable-review.json": "d3ad2e1cab0eaaf57bcc386d19825c44569de2ad6ef61304a34cbcc32eb84f36",
     "scripts/editorial/booking-refinements.mjs": "63282bd91515033330b37f0298a62d9f9d069102e2cb8ef577720c5abd0ccb9b"
+  },
+  "extension": {
+    "authorizer": "Luis",
+    "approvedAt": "2026-12-03T22:30:00.000Z",
+    "authorization": "Luis pidió el 3-dic el widget de OpenTable en todas las sucursales que usan OpenTable y, tras tenerlo en el enlace de pruebas, autorizó publicarlo en producción.",
+    "branches": [
+      "san-antonio",
+      "the-woodlands",
+      "el-paso"
+    ]
   }
 }

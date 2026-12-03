@@ -101,6 +101,11 @@ hero/cartas/reservas no cambian y que el paquete normal sigue usando sólo aprob
 - Validar URL canónica, idioma, title/description, H1, robots, sitemap, enlaces internos y
   recursos JSON-LD contra el **artefacto final**. El mapa de sucursales y los catálogos de
   descubrimiento deben concordar con las fichas vigentes; evitar listas de sedes paralelas.
+- **Toda sucursal que use OpenTable lleva su widget integrado** (Luis, 3-dic-2026), en ES y EN. Es un
+  paso obligatorio del alta: pedir el RID y comprobar que abre esa sede, agregarlo a
+  `scripts/editorial/opentable-review.json`, sumar la sede en `approved-booking.json` con su
+  autorización, revisar el formulario real sin reservar y probarlo en el enlace de pruebas.
+  `tests/opentable-all-branches.test.mjs` falla si una ficha enlaza a OpenTable sin widget.
 - Una ruta nueva debe declarar su propósito, publicación, idioma, canonical, estado de sede,
   entrada en sitemap/descubrimiento, schema aplicable y enlaces de acceso en el mismo lote.
   No indexar previews, filtros/UTM duplicados, rutas retiradas ni 404.
